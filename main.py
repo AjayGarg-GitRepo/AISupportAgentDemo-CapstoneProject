@@ -169,7 +169,7 @@ def ownership(t,u,claim=False):
     if not row or row[0]!=u:raise HTTPException(403,"Thread ownership denied")
 def result(s):return {"route":s.get("route"),"answer":s.get("answer"),"reason":s.get("reason"),"sources":s.get("sources",[]),"generated_by":s.get("generated_by","none"),"pending_approval":bool(s.get("__interrupt__")),"tool_result":s.get("ticket",{}),"history_count":len(s.get("history",[]))}
 @app.get("/health")
-def health():return {"status":"ok","live_rag":LIVE_RAG,"live_gemini":LIVE_GEMINI,"live_calibrated":False}
+def health():return {"status":"ok","live_rag":LIVE_RAG,"live_gemini":LIVE_GEMINI,"live_calibrated":LIVE_CALIBRATED}
 @app.post("/support")
 def support(req:Inquiry,x_demo_token:str|None=Header(default=None)):
     auth(x_demo_token,API_TOKEN)
