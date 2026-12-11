@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: ai-support-agent-demo
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DEMO_API_TOKEN
+        sync: false
+      - key: REVIEW_TOKEN
+        sync: false
+      - key: LIVE_RAG
+        value: "false"
+      - key: LIVE_GEMINI
+        value: "false"
+      - key: ENABLE_LIVE_DRAFT_EVALUATION
+        value: "false"
