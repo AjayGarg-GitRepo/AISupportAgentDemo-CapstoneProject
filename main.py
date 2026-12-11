@@ -16,6 +16,7 @@ REVIEW_TOKEN=os.getenv("REVIEW_TOKEN","")
 if len(API_TOKEN)<20 or len(REVIEW_TOKEN)<20 or API_TOKEN==REVIEW_TOKEN:raise RuntimeError("Set distinct 20+ character demo/reviewer tokens")
 LIVE_RAG=os.getenv("LIVE_RAG","false").lower()=="true"
 LIVE_GEMINI=os.getenv("LIVE_GEMINI","false").lower()=="true"
+LIVE_CALIBRATED=os.getenv("LIVE_CALIBRATED","false").lower()=="true"
 DRAFT_ENABLED=os.getenv("ENABLE_LIVE_DRAFT_EVALUATION","false").lower()=="true"
 TENANT=os.getenv("PINECONE_TENANT","demo-tenant")
 NAMESPACE=os.getenv("PINECONE_NAMESPACE","tenant-demo-tenant")
